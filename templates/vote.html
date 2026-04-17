@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vote - Online Voting System</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <nav class="navbar">
         <a href="/vote" class="nav-brand">🗳️ SecureVote</a>
@@ -20,34 +22,34 @@
         <div class="glass-card glass-card-wide">
             <h2 class="text-center">Cast Your Vote</h2>
             <p class="text-center mb-4">Select your preferred candidate carefully. This action cannot be undone.</p>
-            
+
             <form action="/vote" method="POST">
                 <div class="candidate-grid">
                     <label class="candidate-card">
                         <input type="radio" name="candidate" value="Alice Johnson" required>
                         <div class="candidate-label">
                             <span style="font-size: 1.5rem; margin-right: 1rem;">👩‍💼</span>
-                            Alice Johnson - Progressive Party
+                            Arshal - Progressive Party
                         </div>
                     </label>
-                    
+
                     <label class="candidate-card">
                         <input type="radio" name="candidate" value="Bob Smith" required>
                         <div class="candidate-label">
                             <span style="font-size: 1.5rem; margin-right: 1rem;">👨‍💼</span>
-                            Bob Smith - Conservative Party
+                            kishan- Conservative Party
                         </div>
                     </label>
-                    
+
                     <label class="candidate-card">
                         <input type="radio" name="candidate" value="Charlie Davis" required>
                         <div class="candidate-label">
                             <span style="font-size: 1.5rem; margin-right: 1rem;">🧑‍🔬</span>
-                            Charlie Davis - Green Party
+                            harshit - Green Party
                         </div>
                     </label>
                 </div>
-                
+
                 <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem;">
                     Confirm & Submit Vote
                 </button>
@@ -55,4 +57,5 @@
         </div>
     </div>
 </body>
+
 </html>
