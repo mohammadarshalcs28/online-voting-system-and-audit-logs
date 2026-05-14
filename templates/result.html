@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Results - Online Voting System</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <nav class="navbar">
         <a href="/vote" class="nav-brand">🗳️ SecureVote</a>
@@ -13,9 +15,9 @@
             <a href="/vote" class="nav-link">Vote</a>
             <a href="/admin" class="nav-link">Audit Logs</a>
             {% if session.get('user') %}
-                <a href="/logout" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</a>
+            <a href="/logout" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</a>
             {% else %}
-                <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem;">Login</a>
+            <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem;">Login</a>
             {% endif %}
         </div>
     </nav>
@@ -24,35 +26,38 @@
         <div class="glass-card glass-card-wide">
             <h2 class="text-center">Live Election Results</h2>
             <p class="text-center mb-4">Current standings for all candidates</p>
-            
+
             <div class="mt-6">
                 {% if data %}
-                    {% set total_votes = namespace(value=0) %}
-                    {% for item in data %}
-                        {% set total_votes.value = total_votes.value + item['count'] %}
-                    {% endfor %}
-                    
-                    {% for item in data %}
-                        <div class="result-item">
-                            <div class="result-header">
-                                <span>{{ item['candidate'] }}</span>
-                                <span style="color: var(--primary); font-weight: bold;">{{ item['count'] }} votes ({{ ((item['count'] / total_votes.value) * 100) | round(1) }}%)</span>
-                            </div>
-                            <div class="progress-bg">
-                                <div class="progress-bar" style="width: {{ (item['count'] / total_votes.value) * 100 }}%;"></div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                    <p class="text-center mt-6" style="color: var(--success); font-weight: 600;">
-                        Total Votes Cast: {{ total_votes.value }}
-                    </p>
-                {% else %}
-                    <div class="alert alert-error text-center">
-                        No votes have been cast yet.
+                {% set total_votes = namespace(value=0) %}
+                {% for item in data %}
+                {% set total_votes.value = total_votes.value + item['count'] %}
+                {% endfor %}
+
+                {% for item in data %}
+                <div class="result-item">
+                    <div class="result-header">
+                        <span>{{ item['candidate'] }}</span>
+                        <span style="color: var(--primary); font-weight: bold;">{{ item['count'] }} votes ({{
+                            (((item['count'] / total_votes.value) * 100) | round(1)) if total_votes.value > 0 else 0 }}%)</span>
                     </div>
+                    <div class="progress-bg">
+                        <div class="progress-bar" style="width: {{ ((item['count'] / total_votes.value) * 100) if total_votes.value > 0 else 0 }}%;">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <p class="text-center mt-6" style="color: var(--success); font-weight: 600;">
+                    Total Votes Cast: {{ total_votes.value }}
+                </p>
+                {% else %}
+                <div class="alert alert-error text-center">
+                    No votes have been cast yet.
+                </div>
                 {% endif %}
             </div>
         </div>
     </div>
 </body>
+
 </html>

@@ -29,19 +29,23 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-image: 
+  background-image:
     radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
     radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
   background-attachment: fixed;
 }
 
 /* Typography */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 700;
   margin-bottom: 1rem;
   background: linear-gradient(to right, #c084fc, #60a5fa);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
   display: inline-block;
 }
 
@@ -115,8 +119,15 @@ p {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .glass-card-wide {
@@ -255,13 +266,13 @@ p {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.candidate-card input[type="radio"]:checked ~ .candidate-label {
+.candidate-card input[type="radio"]:checked~.candidate-label {
   background: rgba(99, 102, 241, 0.15);
   border-color: var(--primary);
   box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
 }
 
-.candidate-card input[type="radio"]:checked ~ .candidate-label::after {
+.candidate-card input[type="radio"]:checked~.candidate-label::after {
   content: "✓";
   margin-left: auto;
   color: var(--primary);
@@ -307,7 +318,8 @@ table {
   text-align: left;
 }
 
-th, td {
+th,
+td {
   padding: 1rem;
   border-bottom: 1px solid var(--border);
 }
@@ -331,6 +343,14 @@ tr:hover td {
   color: #a5b4fc;
 }
 
-.mt-4 { margin-top: 1rem; }
-.mb-4 { margin-bottom: 1rem; }
-.mt-6 { margin-top: 1.5rem; }
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}

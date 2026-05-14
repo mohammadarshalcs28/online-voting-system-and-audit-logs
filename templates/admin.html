@@ -1,69 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Logs - Online Voting System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Audit Logs - Online Voting System</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
     <nav class="navbar">
-        <a href="/vote" class="nav-brand">🗳️ SecureVote <span class="badge">Admin</span></a>
+        <a href="/vote" class="nav-brand">🗳️ SecureVote</a>
         <div class="nav-links">
-            <a href="/vote" class="nav-link">Vote</a>
             <a href="/result" class="nav-link">Results</a>
-            {% if session.get('user') %}
-                <a href="/logout" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</a>
-            {% else %}
-                <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem;">Login</a>
-            {% endif %}
+            <a href="/logout" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</a>
         </div>
     </nav>
 
-    <div class="main-container" style="align-items: flex-start; padding-top: 3rem;">
-        <div class="glass-card" style="max-width: 1000px;">
-            <h2>System Audit Logs</h2>
-            <p class="mb-4">Immutable record of all user actions on the platform.</p>
-            
-            <div class="table-container">
+    <div class="main-container">
+        <div class="glass-card glass-card-wide">
+            <h2 class="text-center">System Audit Logs</h2>
+            <p class="text-center mb-4">View recent actions performed in the system.</p>
+
+            <div class="table-container mt-6">
                 <table>
                     <thead>
                         <tr>
-                            <th>Log ID</th>
-                            <th>Username</th>
-                            <th>Action Taken</th>
+                            <th>User</th>
+                            <th>Action</th>
                             <th>Timestamp</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for log in logs %}
                         <tr>
-                            <td>#{{ log['id'] }}</td>
-                            <td style="font-weight: 500;">{{ log['username'] }}</td>
-                            <td>
-                                {% if 'Voted' in log['action'] %}
-                                    <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7;">{{ log['action'] }}</span>
-                                {% elif 'Login' in log['action'] %}
-                                    <span class="badge">{{ log['action'] }}</span>
-                                {% elif 'Logout' in log['action'] %}
-                                    <span class="badge" style="background: rgba(239, 68, 68, 0.2); color: #fca5a5;">{{ log['action'] }}</span>
-                                {% else %}
-                                    {{ log['action'] }}
-                                {% endif %}
-                            </td>
-                            <td style="color: var(--text-muted); font-size: 0.9rem;">{{ log['timestamp'] }}</td>
+                            <td>{{ log["username"] }}</td>
+                            <td><span class="badge">{{ log["action"] }}</span></td>
+                            <td style="color: var(--text-muted);">{{ log["timestamp"] }}</td>
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="text-center" style="padding: 2rem; color: var(--text-muted);">
-                                No audit logs found in the system.
-                            </td>
+                            <td colspan="3" class="text-center" style="padding: 2rem;">No logs available</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
+
+            <div class="text-center mt-6">
+                <a href="/result" class="btn btn-secondary" style="max-width: 200px;">Back to Results</a>
+            </div>
         </div>
     </div>
 </body>
+
 </html>
